@@ -8,6 +8,7 @@ from app.posts.models import Post, Tag
 
 
 @post_bp.route("/")
+@post_bp.route("/posts")
 def all_posts():
     posts = db.session.scalars(select(Post).order_by(Post.id.desc())).all()
     return render_template("posts.html", posts=posts)

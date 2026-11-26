@@ -1,5 +1,7 @@
 import os
 
+SQLALCHEMY_ECHO = True
+
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if not os.path.exists(os.path.join(BASE_DIR, "run.py")):
     BASE_DIR = os.path.abspath(os.path.dirname(__file__))
