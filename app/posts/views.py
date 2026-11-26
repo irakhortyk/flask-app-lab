@@ -4,7 +4,7 @@ from app import db
 from app.models import User
 from app.posts import post_bp
 from app.posts.forms import PostForm
-from app.posts.models import Post
+from app.posts.models import Post, Tag
 
 
 @post_bp.route("/")
@@ -30,7 +30,14 @@ def create_post():
     authors = db.session.scalars(select(User).order_by(User.id)).all()
     form.author_id.choices = [(author.id, author.username) for author in authors]
 
+    all_tags = db.session.scalars(select(Tag).order_by(Tag.id)).all()
+    form.tags.choices = [(tag.id, tag.name) for tag in all_tags]
+
     if form.validate_on_submit():
+        selected_tags = db.session.scalars(
+            select(Tag).where(Tag.id.in_(form.tags.data))
+        ).all()
+
         new_post = Post(
             title=form.title.data,
             content=form.content.data,
@@ -38,6 +45,7 @@ def create_post():
             posted=form.publish_date.data,
             category=form.category.data,
             user_id=form.author_id.data,
+            tags=selected_tags,
         )
         db.session.add(new_post)
         db.session.commit()
@@ -57,6 +65,9 @@ def update_post(id):
     authors = db.session.scalars(select(User).order_by(User.id)).all()
     form.author_id.choices = [(author.id, author.username) for author in authors]
 
+    all_tags = db.session.scalars(select(Tag).order_by(Tag.id)).all()
+    form.tags.choices = [(tag.id, tag.name) for tag in all_tags]
+
     if form.validate_on_submit():
         post.title = form.title.data
         post.content = form.content.data
@@ -64,12 +75,16 @@ def update_post(id):
         post.posted = form.publish_date.data
         post.category = form.category.data
         post.user_id = form.author_id.data
+        post.tags = db.session.scalars(
+            select(Tag).where(Tag.id.in_(form.tags.data))
+        ).all()
         db.session.commit()
         flash("Post updated!", "success")
         return redirect(url_for("posts.detail_post", id=post.id))
 
     form.publish_date.data = post.posted
     form.author_id.data = post.user_id
+    form.tags.data = [tag.id for tag in post.tags]
     return render_template("add_post.html", form=form, title="Update Post")
 
 
