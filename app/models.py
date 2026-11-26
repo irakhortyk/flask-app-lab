@@ -1,38 +1,18 @@
-from datetime import datetime
-from sqlalchemy import Integer, String, Float, Boolean, DateTime, ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app import db
-from app.posts.models import Post  # noqa: F401
 
 
-class Category(db.Model):
-    __tablename__ = "categories"
+class User(db.Model):
+    __tablename__ = "users"
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    name: Mapped[str] = mapped_column(String(128), nullable=False, unique=True)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    username: Mapped[str] = mapped_column(db.String(64), unique=True, nullable=False)
+    email: Mapped[str] = mapped_column(db.String(120), unique=True, nullable=False)
+    password: Mapped[str] = mapped_column(db.String(256), nullable=False)
 
-    products: Mapped[list["Product"]] = relationship(
-        "Product",
-        back_populates="category",
-        lazy="select"
+    posts: Mapped[list["Post"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
     )
 
-
-class Product(db.Model):
-    __tablename__ = "products"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    name: Mapped[str] = mapped_column(String(100), nullable=False)
-    price: Mapped[float] = mapped_column(Float, nullable=False)
-    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        nullable=False,
-        server_default=func.now()
-    )
-
-    category_id: Mapped[int | None] = mapped_column(ForeignKey("categories.id"))
-    category: Mapped["Category"] = relationship("Category", back_populates="products")
-
-    def __repr__(self) -> str:
-        return f"<Product {self.name} - ${self.price}>"
+    def __repr__(self):
+        return f"User('{self.email}')"
