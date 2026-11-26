@@ -16,10 +16,11 @@
                     <dl>
                         {{ render_field(form.title, class="form-control") }}
                         {{ render_field(form.content, class="form-control") }}
-                        {{ render_field(form.is_active) }}
                         {{ render_field(form.publish_date, class="form-control") }}
                         {{ render_field(form.category, class="form-select") }}
                         {{ render_field(form.author_id, class="form-select") }}
+                        {{ render_field(form.tags, class="form-select") }}
+                        {{ render_field(form.is_active) }}
                     </dl>
                     <div class="mb-3">
                         {{ form.submit(class="btn btn-primary btn-sm") }}
