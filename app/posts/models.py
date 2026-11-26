@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Optional
 import sqlalchemy as sa
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app import db
 
 
@@ -18,7 +18,9 @@ class Post(db.Model):
         nullable=True
     )
     is_active: Mapped[Optional[bool]] = mapped_column(sa.Boolean, default=True)
-    author: Mapped[Optional[str]] = mapped_column(sa.String(20), default="Anonymous")
+
+    user_id: Mapped[Optional[int]] = mapped_column(sa.ForeignKey("users.id"), nullable=True)
+    user: Mapped[Optional["User"]] = relationship(back_populates="posts")
 
     def __init__(self, **kwargs):
         if "text" in kwargs and "content" not in kwargs:
