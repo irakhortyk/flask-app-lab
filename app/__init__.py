@@ -43,7 +43,7 @@ from app.products.views import products_bp
 from app.posts import post_bp
 from app.posts import models as post_models
 
-app.register_blueprint(users_bp)
+app.register_blueprint(users_bp, url_prefix="/users")
 app.register_blueprint(products_bp)
 app.register_blueprint(post_bp)
 
