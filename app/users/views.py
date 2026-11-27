@@ -64,7 +64,7 @@ def logout():
     return redirect(url_for("users.login"))
 
 
-@users_bp.route("/users")
+@users_bp.route("/all")
 @login_required
 def users_list():
     users = db.session.scalars(select(User).order_by(User.id)).all()
