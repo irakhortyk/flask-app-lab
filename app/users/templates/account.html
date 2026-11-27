@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Account{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm p-4 mt-4">
+    <h2>Welcome, {{ user.username }}!</h2>
+    <p class="lead mb-1">You have successfully logged in to your profile.</p>
+    <p class="text-muted">Email: {{ user.email }}</p>
+    <div>
+        <a href="{{ url_for('users.logout') }}" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+</div>
+{% endblock %}
