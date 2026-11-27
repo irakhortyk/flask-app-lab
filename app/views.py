@@ -1,7 +1,8 @@
 import logging
-from flask import render_template, request, redirect, url_for, flash
-from app import app
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from app.forms import ContactForm
+
+main_bp = Blueprint("main", __name__)
 
 contact_logger = logging.getLogger("contact_logger")
 contact_logger.setLevel(logging.INFO)
@@ -12,14 +13,14 @@ if not contact_logger.handlers:
     contact_logger.addHandler(file_handler)
 
 
-@app.route("/")
-@app.route("/resume")
+@main_bp.route("/")
+@main_bp.route("/resume")
 def resume():
     return render_template("resume.html", title="Резюме — Ірина Хортюк")
 
 
-@app.route("/contacts", methods=["GET", "POST"])
-@app.route("/contact", methods=["GET", "POST"])
+@main_bp.route("/contacts", methods=["GET", "POST"])
+@main_bp.route("/contact", methods=["GET", "POST"])
 def contacts():
     form = ContactForm()
     if request.method == "POST":
@@ -30,14 +31,14 @@ def contacts():
                 f"Message: {form.message.data}"
             )
             flash("Ваше повідомлення успішно відправлено та записано в лог!", "success")
-            return redirect(url_for("contacts"))
+            return redirect(url_for("main.contacts"))
         else:
             flash("Помилка відправки форми! Перевірте правильність заповнення полів.", "danger")
 
     return render_template("contacts.html", title="Контакти — Ірина Хортюк", form=form)
 
 
-@app.route("/homepage")
+@main_bp.route("/homepage")
 def homepage():
     agent = request.user_agent
     return render_template("homepage.html", title="Головна сторінка", agent=agent)
