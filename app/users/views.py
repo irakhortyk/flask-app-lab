@@ -1,13 +1,14 @@
-from flask import render_template, redirect, url_for, flash, request
+from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_user, logout_user, login_required, current_user
 from sqlalchemy import select
 from app import db, bcrypt
 from app.models import User
-from app.users import user_bp
 from app.users.forms import RegistrationForm, LoginForm
 
+users_bp = Blueprint("users", __name__, template_folder="templates")
 
-@user_bp.route("/register", methods=["GET", "POST"])
+
+@users_bp.route("/register", methods=["GET", "POST"])
 def register():
     if current_user.is_authenticated:
         return redirect(url_for("users.account"))
@@ -28,7 +29,7 @@ def register():
     return render_template("register.html", form=form, title="Register")
 
 
-@user_bp.route("/login", methods=["GET", "POST"])
+@users_bp.route("/login", methods=["GET", "POST"])
 def login():
     if current_user.is_authenticated:
         return redirect(url_for("users.account"))
@@ -49,13 +50,13 @@ def login():
     return render_template("login.html", form=form, title="Login")
 
 
-@user_bp.route("/account")
+@users_bp.route("/account")
 @login_required
 def account():
     return render_template("account.html", user=current_user)
 
 
-@user_bp.route("/logout")
+@users_bp.route("/logout")
 @login_required
 def logout():
     logout_user()
@@ -63,7 +64,7 @@ def logout():
     return redirect(url_for("users.login"))
 
 
-@user_bp.route("/all")
+@users_bp.route("/users")
 @login_required
 def users_list():
     users = db.session.scalars(select(User).order_by(User.id)).all()
