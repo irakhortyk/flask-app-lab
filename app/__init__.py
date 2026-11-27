@@ -2,6 +2,8 @@ import os
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
+from flask_bcrypt import Bcrypt
+from flask_login import LoginManager
 from sqlalchemy import MetaData
 from sqlalchemy.orm import DeclarativeBase
 from app.config import config_map
@@ -19,6 +21,11 @@ class Base(DeclarativeBase):
 
 db = SQLAlchemy(model_class=Base)
 migrate = Migrate()
+bcrypt = Bcrypt()
+login_manager = LoginManager()
+login_manager.login_view = "users.login"
+login_manager.login_message = "Будь ласка, увійдіть, щоб отримати доступ до цієї сторінки."
+login_manager.login_message_category = "warning"
 
 app = Flask(__name__)
 app.config.from_object(config_map["development"])
@@ -26,13 +33,15 @@ os.makedirs(app.instance_path, exist_ok=True)
 
 db.init_app(app)
 migrate.init_app(app, db)
+bcrypt.init_app(app)
+login_manager.init_app(app)
 
-from app import views  # noqa: E402, F401
-from app import models  # noqa: E402, F401
-from app.users.views import users_bp  # noqa: E402
-from app.products.views import products_bp  # noqa: E402
-from app.posts import post_bp  # noqa: E402
-from app.posts import models as post_models  # noqa: E402, F401
+from app import views
+from app import models
+from app.users.views import users_bp
+from app.products.views import products_bp
+from app.posts import post_bp
+from app.posts import models as post_models
 
 app.register_blueprint(users_bp)
 app.register_blueprint(products_bp)
