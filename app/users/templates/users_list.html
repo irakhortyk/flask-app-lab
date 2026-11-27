@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Users List{% endblock %}
+
+{% block content %}
+<div class="mt-4">
+    <h2 class="text-center mb-4">Users List ({{ users|length }})</h2>
+
+    {% if users %}
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-warning">
+            <tr>
+                <th>Id</th>
+                <th>Username</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info">Зареєстрованих користувачів поки немає.</div>
+    {% endif %}
+</div>
+{% endblock %}
