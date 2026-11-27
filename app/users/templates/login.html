@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros/form_macros.html" import render_field %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        <div class="card shadow-sm bg-dark text-white">
+            <div class="card-body p-4">
+                <h4 class="text-center mb-1">ВХІД</h4>
+                <p class="text-center text-secondary small mb-3">Будь ласка, введіть ваше ім'я користувача та пароль!</p>
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <dl>
+                        {{ render_field(form.email, class="form-control") }}
+                        {{ render_field(form.password, class="form-control") }}
+                        {{ render_field(form.remember) }}
+                    </dl>
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-outline-light") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
