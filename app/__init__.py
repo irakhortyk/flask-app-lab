@@ -3,6 +3,7 @@ from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from app.config import config_map
+from app.views import main_bp
 
 db = SQLAlchemy()
 migrate = Migrate()
@@ -29,6 +30,7 @@ def create_app(config_name=None):
     app.register_blueprint(users_bp)
     app.register_blueprint(products_bp)
     app.register_blueprint(post_bp)
+    app.register_blueprint(main_bp)
 
     @app.errorhandler(404)
     def not_found(e):
