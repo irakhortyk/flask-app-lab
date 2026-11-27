@@ -53,7 +53,7 @@ class AuthTestCase(unittest.TestCase):
 
     def test_user_login_and_logout(self):
         user = User(username="loginuser", email="login@example.com")
-        user.set_password("mypassword")
+        user.hash_password("mypassword")
         db.session.add(user)
         db.session.commit()
 
