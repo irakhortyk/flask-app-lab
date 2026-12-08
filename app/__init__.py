@@ -5,6 +5,13 @@ from flask_migrate import Migrate
 from app.config import config_map
 from app.views import main_bp
 
+from app import models
+from app import views
+from app.users.views import users_bp
+from app.products.views import products_bp
+from app.posts import post_bp
+from app.posts import models
+
 db = SQLAlchemy()
 migrate = Migrate()
 
