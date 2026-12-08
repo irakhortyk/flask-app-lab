@@ -1,8 +1,12 @@
 from datetime import datetime, timezone
+from typing import TYPE_CHECKING
 from sqlalchemy import Table, Column, Integer, ForeignKey, String, Text, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from flask_login import UserMixin
 from app import db, bcrypt, login_manager
+
+if TYPE_CHECKING:
+    from app.posts.models import Post, PostLike
 
 followers = Table(
     "followers",
