@@ -15,11 +15,8 @@ def app():
     with app.app_context():
         db.create_all()
 
-        user1 = User(username="alice", email="alice@example.com")
-        user1.set_password("password123")
-
-        user2 = User(username="bob", email="bob@example.com")
-        user2.set_password("password123")
+        user1 = User(username="alice", email="alice@example.com", password="password123")
+        user2 = User(username="bob", email="bob@example.com", password="password123")
 
         db.session.add_all([user1, user2])
         db.session.commit()
