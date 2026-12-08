@@ -2,18 +2,16 @@ import os
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
+from flask_bcrypt import Bcrypt
+from flask_login import LoginManager
 from app.config import config_map
-from app.views import main_bp
-
-from app import models
-from app import views
-from app.users.views import users_bp
-from app.products.views import products_bp
-from app.posts import post_bp
-from app.posts import models
 
 db = SQLAlchemy()
 migrate = Migrate()
+bcrypt = Bcrypt()
+login_manager = LoginManager()
+login_manager.login_view = "users.login"
+login_manager.login_message_category = "info"
 
 
 def create_app(config_name=None):
@@ -27,17 +25,20 @@ def create_app(config_name=None):
 
     db.init_app(app)
     migrate.init_app(app, db)
+    bcrypt.init_app(app)
+    login_manager.init_app(app)
 
-    from app import views
+    from app import models
+    from app.posts import models as post_models
+    from app.views import main_bp
     from app.users.views import users_bp
     from app.products.views import products_bp
-    from app.posts import post_bp
-    from app.posts import models
+    from app.posts.views import post_bp
 
+    app.register_blueprint(main_bp)
     app.register_blueprint(users_bp)
     app.register_blueprint(products_bp)
     app.register_blueprint(post_bp)
-    app.register_blueprint(main_bp)
 
     @app.errorhandler(404)
     def not_found(e):
