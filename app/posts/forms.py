@@ -1,5 +1,6 @@
 from datetime import datetime as dt
 from flask_wtf import FlaskForm
+from flask_wtf.file import FileField, FileAllowed
 from wtforms import StringField, TextAreaField, BooleanField, DateTimeLocalField, SelectField, SubmitField
 from wtforms.validators import DataRequired, Length, Optional
 
@@ -10,6 +11,11 @@ CATEGORIES = [
     ("other", "Other")
 ]
 
+class PostForm(FlaskForm):
+    title = StringField("Заголовок", validators=[DataRequired(), Length(min=3, max=150)])
+    content = TextAreaField("Текст публікації", validators=[DataRequired(), Length(min=5)])
+    image = FileField("Зображення до публікації", validators=[FileAllowed(["jpg", "jpeg", "png", "webp"], "Тільки JPG, PNG або WEBP")])
+    submit = SubmitField("Опублікувати")
 
 class PostForm(FlaskForm):
     title = StringField(
