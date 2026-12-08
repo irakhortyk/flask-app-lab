@@ -7,7 +7,6 @@ from app.posts.models import Post, PostLike
 
 
 def create_test_image():
-    """Генерує мінімальне валідне PNG-зображення у пам'яті."""
     file = io.BytesIO()
     image = Image.new("RGB", (100, 100), color="pink")
     image.save(file, "PNG")
@@ -91,12 +90,12 @@ def test_create_post_with_image_and_feed_filter(auth_client, app):
         db.session.add(bob_post)
         db.session.commit()
 
-    feed_before = auth_client.get("/posts?tab=following")
+    feed_before = auth_client.get("/posts?feed=following")
     assert "Пост Боба".encode("utf-8") not in feed_before.data
 
     auth_client.post("/follow/bob")
 
-    feed_after = auth_client.get("/posts?tab=following")
+    feed_after = auth_client.get("/posts?feed=following")
     assert "Пост Боба".encode("utf-8") in feed_after.data
 
     img = create_test_image()
