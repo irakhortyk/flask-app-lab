@@ -16,17 +16,32 @@
                     <a class="nav-link" href="{{ url_for('main.contacts') }}">Контакти</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('main.products.list_products') }}">Товари</a>
+                    <a class="nav-link" href="{{ url_for('products.list_products') }}">Товари</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('main.posts.all_posts') }}">Пости</a>
+                    <a class="nav-link" href="{{ url_for('posts.all_posts') }}">Пости</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('main.users.profile') }}">Профіль</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('main.users.login') }}">Вхід</a>
-                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.users_list') }}">Користувачі</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.account') }}">Профіль (@{{ current_user.username }})</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.logout') }}">Вихід</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.login') }}">Вхід</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.register') }}">Реєстрація</a>
+                    </li>
+                {% endif %}
             </ul>
         </div>
     </div>
