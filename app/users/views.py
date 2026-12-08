@@ -22,7 +22,7 @@ def register():
         db.session.commit()
         flash("Акаунт створено! Тепер увійдіть.", "success")
         return redirect(url_for("users.login"))
-    return render_template("register.html", form=form)
+    return render_template("users/register.html", form=form)
 
 
 @users_bp.route("/login", methods=["GET", "POST"])
@@ -37,7 +37,7 @@ def login():
             next_page = request.args.get("next")
             return redirect(next_page) if next_page else redirect(url_for("users.user_profile", username=user.username))
         flash("Невірний email або пароль.", "danger")
-    return render_template("login.html", form=form)
+    return render_template("users/login.html", form=form)
 
 
 @users_bp.route("/logout")
@@ -56,14 +56,14 @@ def account():
 @users_bp.route("/profile/<username>")
 @login_required
 def user_profile(username):
-    user = db.session.scalars(select(User).where(User.username == username)).first_or_404()
+    user = db.first_or_404(select(User).where(User.username == username))
     page = request.args.get("page", 1, type=int)
     posts_pagination = db.paginate(
         select(Post).where(Post.user_id == user.id).order_by(Post.posted.desc()),
         page=page,
         per_page=5,
     )
-    return render_template("profile.html", user=user, posts=posts_pagination)
+    return render_template("users/profile.html", user=user, posts=posts_pagination)
 
 
 @users_bp.route("/account/edit", methods=["GET", "POST"])
@@ -83,13 +83,13 @@ def edit_profile():
         form.username.data = current_user.username
         form.email.data = current_user.email
         form.bio.data = current_user.bio
-    return render_template("edit_profile.html", form=form)
+    return render_template("users/edit_profile.html", form=form)
 
 
 @users_bp.route("/follow/<username>", methods=["POST"])
 @login_required
 def follow(username):
-    user = db.session.scalars(select(User).where(User.username == username)).first_or_404()
+    user = db.first_or_404(select(User).where(User.username == username))
     if user != current_user:
         current_user.follow(user)
         db.session.commit()
@@ -100,7 +100,7 @@ def follow(username):
 @users_bp.route("/unfollow/<username>", methods=["POST"])
 @login_required
 def unfollow(username):
-    user = db.session.scalars(select(User).where(User.username == username)).first_or_404()
+    user = db.first_or_404(select(User).where(User.username == username))
     current_user.unfollow(user)
     db.session.commit()
     flash(f"Ви відписалися від @{username}.", "info")
@@ -111,4 +111,4 @@ def unfollow(username):
 @login_required
 def users_list():
     users = db.session.scalars(select(User).order_by(User.id)).all()
-    return render_template("users_list.html", users=users)
+    return render_template("users/users_list.html", users=users)
